@@ -1,0 +1,104 @@
+<view class="page">
+  <view class="state-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="state-title">正在加载</text>
+    <text class="state-desc">正在读取目标信息…</text>
+  </view>
+
+  <block wx:else>
+    <!-- 成员 -->
+    <view class="block">
+      <view class="block-head">
+        <text class="block-title">目标成员</text>
+        <text class="block-hint">可多选</text>
+      </view>
+
+      <view class="member-empty" wx:if="{{loadingMembers}}">
+        <view class="spinner-sm"></view>
+        <text class="member-empty-text">正在加载成员…</text>
+      </view>
+
+      <view class="member-empty" wx:elif="{{membersEmpty}}">
+        <text class="member-empty-text">还没有成员</text>
+        <text class="link" bindtap="onGoMembers">去组队添加</text>
+      </view>
+
+      <view class="member-list" wx:else>
+        <view
+          class="member-chip {{item.selected ? 'is-active' : ''}}"
+          wx:for="{{memberChips}}"
+          wx:key="_id"
+          data-index="{{index}}"
+          bindtap="onMemberTap"
+        >
+          <view class="member-face">{{item.initial}}</view>
+          <text class="member-name">{{item.name}}</text>
+        </view>
+      </view>
+      <view class="select-hint" wx:if="{{selectedCount > 0 && !errors.memberId}}">已选 {{selectedCount}} 人</view>
+      <text class="field-error" wx:if="{{errors.memberId}}">{{errors.memberId}}</text>
+    </view>
+
+    <!-- 目标内容 -->
+    <view class="block">
+      <view class="block-head">
+        <text class="block-title">目标内容</text>
+        <text class="block-hint">必填</text>
+      </view>
+      <textarea
+        class="goal-input"
+        value="{{form.title}}"
+        placeholder="例如：体重减脂到 120 斤"
+        placeholder-class="field-ph"
+        maxlength="60"
+        auto-height
+        bindinput="onTitleInput"
+      />
+      <text class="field-error" wx:if="{{errors.title}}">{{errors.title}}</text>
+    </view>
+
+    <!-- 目标日期 -->
+    <view class="block">
+      <view class="block-head">
+        <text class="block-title">目标日期</text>
+        <text class="block-hint">达成截止日</text>
+      </view>
+      <view class="field">
+        <text class="field-label">截止日期</text>
+        <picker
+          class="field-picker"
+          mode="date"
+          value="{{form.targetDate || maxToday}}"
+          bindchange="onDateChange"
+        >
+          <view class="field-value {{form.targetDate ? '' : 'is-empty'}}">
+            <text>{{dateLabel ? dateLabel : '请选择'}}</text>
+            <text class="field-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <text class="field-error" wx:if="{{errors.targetDate}}">{{errors.targetDate}}</text>
+    </view>
+
+    <!-- 庆祝方式 -->
+    <view class="block">
+      <view class="block-head">
+        <text class="block-title">庆祝方式</text>
+        <text class="block-hint">选填</text>
+      </view>
+      <input
+        class="reward-input"
+        value="{{form.reward}}"
+        placeholder="例如：请全家吃寿司"
+        placeholder-class="field-ph"
+        maxlength="60"
+        bindinput="onRewardInput"
+      />
+    </view>
+
+    <view class="save-bar">
+      <view class="btn-primary {{saving ? 'is-disabled' : ''}}" bindtap="onSave">{{saving ? '保存中…' : '保存目标'}}</view>
+      <view class="delete" wx:if="{{isEdit}}" bindtap="onDelete">删除该目标</view>
+    </view>
+  </block>
+</view>

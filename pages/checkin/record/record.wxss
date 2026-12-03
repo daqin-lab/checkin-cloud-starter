@@ -1,0 +1,303 @@
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 24rpx 24rpx 240rpx;
+}
+
+.block {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 6rpx 20rpx rgba(23, 26, 34, 0.05);
+}
+
+.block-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  justify-content: space-between;
+}
+
+.block-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.block-hint {
+  color: #9aa1b1;
+  font-size: 24rpx;
+}
+
+/* 成员 */
+.member-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.member-chip {
+  display: flex;
+  align-items: center;
+  margin: 0 16rpx 16rpx 0;
+  padding: 10rpx 24rpx 10rpx 10rpx;
+  border: 2rpx solid #e8ecf5;
+  border-radius: 100rpx;
+  background: #fbfcfe;
+}
+
+.member-chip.is-active {
+  border-color: #2f6bff;
+  background: #eef3ff;
+}
+
+.member-face {
+  display: flex;
+  width: 52rpx;
+  height: 52rpx;
+  align-items: center;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: #e6ebf7;
+  color: #56607a;
+  font-size: 26rpx;
+  font-weight: 600;
+  justify-content: center;
+}
+
+.member-chip.is-active .member-face {
+  background: linear-gradient(135deg, #4f7bff 0%, #7d5cff 100%);
+  color: #ffffff;
+}
+
+.member-me {
+  margin-left: 10rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 100rpx;
+  background: #eef3ff;
+  color: #2f6bff;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.member-name {
+  color: #2a2f3a;
+  font-size: 27rpx;
+}
+
+.member-chip.is-active .member-name {
+  color: #2f6bff;
+  font-weight: 600;
+}
+
+.member-empty {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.member-empty-text {
+  margin-right: 16rpx;
+  color: #9aa1b1;
+  font-size: 26rpx;
+}
+
+.spinner-sm {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 14rpx;
+  border: 4rpx solid #dbe6ff;
+  border-top-color: #2f6bff;
+  border-radius: 50%;
+  animation: wb-spin 0.8s linear infinite;
+}
+
+.link {
+  color: #2f6bff;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+/* 行 */
+.row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  justify-content: space-between;
+}
+
+.row-label {
+  color: #56607a;
+  font-size: 28rpx;
+}
+
+.row-picker {
+  flex: 1;
+}
+
+.row-value {
+  display: flex;
+  align-items: center;
+  color: #171a22;
+  font-size: 28rpx;
+  justify-content: flex-end;
+}
+
+.row-arrow {
+  margin-left: 12rpx;
+  color: #c3c9d6;
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.divider {
+  height: 2rpx;
+  background: #f1f3f8;
+}
+
+/* 类型 */
+.type-list {
+  display: flex;
+}
+
+.type-card {
+  flex: 1;
+  padding: 28rpx 24rpx;
+  border: 2rpx solid #e8ecf5;
+  border-radius: 20rpx;
+  background: #fbfcfe;
+}
+
+.type-card + .type-card {
+  margin-left: 20rpx;
+}
+
+.type-card.is-active {
+  border-color: transparent;
+  background: linear-gradient(135deg, #4f7bff 0%, #7d5cff 100%);
+  box-shadow: 0 12rpx 26rpx rgba(79, 123, 255, 0.26);
+}
+
+.type-label {
+  display: block;
+  color: #171a22;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.type-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #9aa1b1;
+  font-size: 23rpx;
+}
+
+.type-card.is-active .type-label,
+.type-card.is-active .type-desc {
+  color: #ffffff;
+}
+
+.type-card.is-active .type-desc {
+  opacity: 0.82;
+}
+
+/* 断食日 */
+.fasting {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #f6f2ff;
+  justify-content: space-between;
+}
+
+.fasting-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.fasting-title {
+  color: #5a34c9;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.fasting-desc {
+  margin-top: 6rpx;
+  color: #9481c9;
+  font-size: 23rpx;
+}
+
+/* 例假期（仅女生） */
+.fasting.period {
+  background: #fff0f5;
+}
+
+.period-title {
+  color: #d94a80;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.period-desc {
+  margin-top: 6rpx;
+  color: #d490ac;
+  font-size: 23rpx;
+}
+
+/* 运动项 */
+.sport-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sport-item {
+  width: calc((100% - 32rpx) / 3);
+  margin: 0 16rpx 16rpx 0;
+  padding: 22rpx 0;
+  border: 2rpx solid #e8ecf5;
+  border-radius: 16rpx;
+  background: #fbfcfe;
+  color: #56607a;
+  font-size: 27rpx;
+  text-align: center;
+}
+
+.sport-item:nth-child(3n) {
+  margin-right: 0;
+}
+
+.sport-item.is-active {
+  border-color: #2f6bff;
+  background: #eef3ff;
+  color: #2f6bff;
+  font-weight: 600;
+}
+
+/* 说明 */
+.note-input {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #f7f9fd;
+  color: #171a22;
+  font-size: 27rpx;
+  line-height: 1.6;
+}
+
+.note-placeholder {
+  color: #b3b9c7;
+}
+
+/* 保存 */
+.save-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(244, 246, 250, 0.96);
+  box-shadow: 0 -8rpx 24rpx rgba(23, 26, 34, 0.06);
+  z-index:10;
+}

@@ -1,0 +1,111 @@
+.page {
+  min-height: 100vh;
+  padding: 40rpx 32rpx 60rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #eef3ff 0%, #f4f6fa 40%);
+}
+
+.hero {
+  padding: 56rpx 40rpx 48rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #4f7bff 0%, #7d5cff 60%, #b44ff0 100%);
+  box-shadow: 0 16rpx 40rpx rgba(79, 123, 255, 0.28);
+  color: #ffffff;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6rpx 22rpx;
+  border-radius: 100rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+}
+
+.hero-title {
+  margin-top: 20rpx;
+  font-size: 46rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.hero-sub {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  opacity: 0.88;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 36rpx;
+}
+
+.tool {
+  position: relative;
+  width: 48.5%;
+  margin-bottom: 26rpx;
+  padding: 34rpx 30rpx 30rpx;
+  border-radius: 28rpx;
+  box-sizing: border-box;
+  color: #ffffff;
+  box-shadow: 0 12rpx 28rpx rgba(63, 81, 140, 0.18);
+  overflow: hidden;
+}
+
+.tool.entry {
+  width: 100%;
+  background: linear-gradient(135deg, #4f7bff 0%, #7d5cff 100%);
+}
+
+.tool::after {
+  content: '';
+  position: absolute;
+  right: -40rpx;
+  top: -40rpx;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.tool-icon {
+  font-size: 56rpx;
+  line-height: 1.1;
+}
+
+.tool-name {
+  margin-top: 18rpx;
+  font-size: 31rpx;
+  font-weight: 600;
+}
+
+.tool-desc {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  opacity: 0.85;
+  min-height: 30rpx;
+}
+
+.tool-tag {
+  display: inline-block;
+  margin-top: 20rpx;
+  padding: 8rpx 22rpx;
+  border-radius: 100rpx;
+  background: rgba(255, 255, 255, 0.24);
+  font-size: 21rpx;
+}
+
+.tool-tag.is-ready {
+  background: rgba(255, 255, 255, 0.95);
+  color: #3a5ad9;
+  font-weight: 600;
+}
+
+.footer {
+  margin-top: 20rpx;
+  text-align: center;
+  color: #a7aebd;
+  font-size: 22rpx;
+}

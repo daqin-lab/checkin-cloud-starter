@@ -1,0 +1,134 @@
+<view class="page">
+  <view class="hero-slogan">🍀 陪你长高，陪我变瘦 🍀</view>
+  <view class="hero">
+    <view class="hero-row">
+      <view class="hero-text">
+        <view class="hero-title-row">
+          <text class="hero-title">追高 · 减脂</text>
+          <text class="hero-mode">打卡第{{checkinWeek}}周</text>
+        </view>
+        <text class="hero-sub">{{monthTitle}}　打卡 {{monthDays}} 天 / {{monthCount}} 次</text>
+      </view>
+      <view class="hero-total">
+        <text class="hero-total-num">{{totalDays}}</text>
+        <text class="hero-total-label">总打卡天数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="cheer">
+    <text class="cheer-icon">💪</text>
+    <text class="cheer-text">{{dailyQuote}}</text>
+  </view>
+  
+  <scroll-view class="filter" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      class="filter-chip {{filterId === item.id ? 'is-active' : ''}}"
+      wx:for="{{filterChips}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onFilterTap"
+    >
+      <view wx:if="{{item.color}}" class="filter-dot" style="background: {{item.color}};"></view>
+      <text>{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="card cal">
+    <view class="cal-head">
+      <view class="cal-nav" bindtap="onPrevMonth">‹</view>
+      <text class="cal-title">{{monthTitle}}</text>
+      <view class="cal-nav" bindtap="onNextMonth">›</view>
+      <view class="cal-today" bindtap="onBackToday">回到今天</view>
+    </view>
+
+    <view class="cal-week">
+      <view class="cal-week-item" wx:for="{{weekLabels}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="cal-grid">
+      <view
+        class="cal-cell"
+        wx:for="{{cells}}"
+        wx:key="key"
+        data-date="{{item.dateStr}}"
+        bindtap="onSelectDate"
+      >
+        <block wx:if="{{!item.empty}}">
+          <view class="cal-day {{item.selected ? 'is-selected' : ''}} {{item.isToday ? 'is-today' : ''}} {{item.weekend ? 'is-weekend' : ''}}">{{item.day}}</view>
+          <view class="cal-dots">
+            <view
+              class="cal-dot"
+              wx:for="{{item.dots}}"
+              wx:for-item="dot"
+              wx:key="key"
+              style="background: {{dot.color}};"
+            ></view>
+            <text wx:if="{{item.moreCount}}" class="cal-dot-more">+{{item.moreCount}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view class="day-head">
+    <view class="day-left">
+      <text class="day-title">{{selectedLabel}}</text>
+      <text class="day-count">{{records.length}} 条记录</text>
+    </view>
+    <text class="day-add" bindtap="onAddTap">+ 补记</text>
+  </view>
+
+  <view class="state-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="state-title">正在加载</text>
+    <text class="state-desc">正在读取打卡记录…</text>
+  </view>
+
+  <view class="state-card" wx:elif="{{error}}">
+    <text class="state-icon">!</text>
+    <text class="state-title">加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn-primary state-btn" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <view class="state-card" wx:elif="{{!hasMembers}}">
+    <text class="state-icon">＋</text>
+    <text class="state-title">还没有队员</text>
+    <text class="state-desc">先在「组队」里添加成员，再开始打卡</text>
+    <view class="btn-primary state-btn" bindtap="onGoMembers">去组队添加</view>
+  </view>
+
+  <view class="state-card" wx:elif="{{records.length === 0}}">
+    <text class="state-icon">○</text>
+    <text class="state-title">这一天还没有打卡</text>
+    <text class="state-desc">点右下角按钮开始记录今天的训练</text>
+  </view>
+
+  <view wx:else>
+    <view
+      class="rec"
+      wx:for="{{records}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="onRecordTap"
+    >
+      <view class="rec-avatar {{item.type === 'fat' ? 'is-fat' : 'is-height'}}">{{item.initial}}</view>
+      <view class="rec-body">
+        <view class="rec-line">
+          <text class="rec-name">{{item.memberName}}</text>
+          <text class="tag {{item.typeClass}}">{{item.typeLabel}}</text>
+          <text wx:if="{{item.fasting}}" class="tag tag-fasting">断食日</text>
+          <text wx:if="{{item.period}}" class="tag tag-period">例假期</text>
+        </view>
+        <view class="rec-meta">{{item.sportLabel}}</view>
+        <view wx:if="{{item.note}}" class="rec-note">{{item.note}}</view>
+      </view>
+      <view class="rec-check">✓</view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="onAddTap">
+    <text class="fab-plus">＋</text>
+  </view>
+</view>

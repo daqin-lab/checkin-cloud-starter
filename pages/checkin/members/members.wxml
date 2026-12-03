@@ -1,0 +1,84 @@
+<view class="page">
+  <view class="head">
+    <view class="head-text">
+      <text class="head-title">我的队伍</text>
+      <text class="head-sub">{{teamName}} · {{total}} 位成员{{teamMembers > 1 ? ' · ' + teamMembers + ' 人已加入' : ''}}</text>
+    </view>
+    <view class="head-actions">
+      <view class="head-add" bindtap="onAddTap">+ 添加</view>
+    </view>
+  </view>
+
+  <view class="team-code-card">
+    <view class="team-code-row">
+      <view class="team-code-main">
+        <text class="team-code-label">我的队伍码</text>
+        <text class="team-code-value" wx:if="{{joinCode}}" bindtap="onCopyCode">{{joinCode}}</text>
+        <text class="team-code-value team-code-empty" wx:else>加载中…</text>
+      </view>
+      <text class="team-code-copy" wx:if="{{joinCode}}" bindtap="onCopyCode">复制</text>
+    </view>
+    <view class="team-code-tip">把队伍码告诉家人，他们在「组队」页输入即可加入，再加入后选择自己对应的成员</view>
+    <view class="team-code-bind" bindtap="onBindMeTap">设置我是谁</view>
+    <view class="team-code-join">
+      <input
+        class="team-code-input"
+        type="text"
+        maxlength="6"
+        placeholder="输入 6 位队伍码加入"
+        value="{{codeInput}}"
+        bindinput="onCodeInput"
+        confirm-type="done"
+        bindconfirm="onJoinByCode"
+      />
+      <view class="team-code-btn {{joining ? 'is-disabled' : ''}}" bindtap="onJoinByCode">{{joining ? '加入中' : '加入队伍'}}</view>
+    </view>
+  </view>
+
+  <view class="state-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="state-title">正在加载</text>
+    <text class="state-desc">正在读取队员信息…</text>
+  </view>
+
+  <view class="state-card" wx:elif="{{error}}">
+    <text class="state-icon">!</text>
+    <text class="state-title">加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn-primary state-btn" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <view class="state-card" wx:elif="{{total === 0}}">
+    <text class="state-icon">＋</text>
+    <text class="state-title">队伍还是空的</text>
+    <text class="state-desc">添加成员姓名、年龄、身高、体重，就能开始打卡了</text>
+    <view class="btn-primary state-btn" bindtap="onAddTap">添加第一位成员</view>
+  </view>
+
+  <view wx:else>
+    <view
+      class="member"
+      wx:for="{{members}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      data-name="{{item.name}}"
+      bindtap="onMemberTap"
+      bindlongpress="onMemberLongPress"
+    >
+      <view class="member-face">{{item.initial}}</view>
+      <view class="member-body">
+        <view class="member-line">
+          <text class="member-name">{{item.name}}</text>
+          <text class="member-me" wx:if="{{item.isMe}}">我</text>
+          <text class="gender {{item.gender === 'female' ? 'is-female' : ''}}" wx:if="{{item.genderLabel}}">{{item.genderLabel}}</text>
+          <text class="bmi {{item.bmi ? 'bmi-on' : ''}}" wx:if="{{item.bmi}}">BMI {{item.bmi}} {{item.bmiLabel}}</text>
+        </view>
+        <text class="member-meta">{{item.meta}}</text>
+      </view>
+      <view class="member-curve" data-id="{{item._id}}" catchtap="onCurveTap">📈 曲线</view>
+      <text class="member-arrow">›</text>
+    </view>
+
+    <view class="tip">提示：点击成员可编辑，点「曲线」看身高体重趋势，长按可移除</view>
+  </view>
+</view>

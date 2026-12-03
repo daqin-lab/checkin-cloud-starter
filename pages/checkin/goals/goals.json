@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "目标清单",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
+}

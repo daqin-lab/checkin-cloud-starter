@@ -1,0 +1,265 @@
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 24rpx 24rpx 60rpx;
+}
+
+/* 成员切换 */
+.chips {
+  display: flex;
+  margin-bottom: 24rpx;
+  white-space: nowrap;
+  height: 64rpx;
+}
+
+.chip {
+  flex-shrink: 0;
+  margin-right: 16rpx;
+  padding: 12rpx 32rpx;
+  border-radius: 100rpx;
+  background: #ffffff;
+  color: #56607a;
+  font-size: 27rpx;
+  line-height: 40rpx;
+}
+
+.chip.is-active {
+  background: #2f6bff;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* 卡片 */
+.card {
+  margin-bottom: 24rpx;
+  padding: 30rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+}
+
+.divider {
+  height: 2rpx;
+  margin: 26rpx 0;
+  background: #f1f3f8;
+}
+
+/* 摘要 */
+.summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.summary-name-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.summary-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #23262f;
+}
+
+.summary-loss {
+  margin-left: 14rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 100rpx;
+  background: #eaf7ee;
+  color: #2fae63;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.summary-loss.is-gain {
+  background: #fff0e9;
+  color: #f16a33;
+}
+
+.summary-date {
+  font-size: 23rpx;
+  color: #9aa1b1;
+}
+
+.summary-body {
+  display: flex;
+  margin-top: 26rpx;
+}
+
+.summary-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-num {
+  color: #23262f;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.summary-unit {
+  margin-left: 4rpx;
+  font-size: 22rpx;
+  font-weight: 400;
+  color: #9aa1b1;
+}
+
+.summary-label {
+  margin-top: 8rpx;
+  color: #6b7a99;
+  font-size: 23rpx;
+}
+
+.summary-week {
+  margin-top: 4rpx;
+  color: #2fae63;
+  font-size: 20rpx;
+}
+
+.summary-week.is-gain {
+  color: #f16a33;
+}
+
+.summary-empty {
+  margin-top: 20rpx;
+  color: #9aa1b1;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+/* 曲线图 */
+.chart-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  color: #56607a;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  margin-right: 12rpx;
+  border-radius: 50%;
+}
+
+.dot-height {
+  background: #4f7bff;
+}
+
+.dot-weight {
+  background: #ff8f4d;
+}
+
+.chart {
+  width: 100%;
+  height: 340rpx;
+}
+
+/* 录入表单 */
+.form-title {
+  margin-bottom: 24rpx;
+  color: #23262f;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  min-height: 84rpx;
+  border-bottom: 2rpx solid #f1f3f8;
+}
+
+.form-row:last-of-type {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 150rpx;
+  flex-shrink: 0;
+  color: #56607a;
+  font-size: 27rpx;
+}
+
+.form-picker {
+  flex: 1;
+}
+
+.form-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #23262f;
+  font-size: 28rpx;
+}
+
+.form-arrow {
+  color: #c0c6d4;
+}
+
+.form-input {
+  flex: 1;
+  height: 84rpx;
+  color: #23262f;
+  font-size: 28rpx;
+}
+
+.form-btn {
+  margin-top: 30rpx;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 16rpx;
+  color: #9aa1b1;
+  font-size: 22rpx;
+  text-align: center;
+}
+
+/* 历史记录 */
+.hist-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.hist-title {
+  color: #23262f;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.hist-count {
+  color: #9aa1b1;
+  font-size: 22rpx;
+}
+
+.hist-item {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 2rpx solid #f1f3f8;
+}
+
+.hist-item:last-child {
+  border-bottom: none;
+}
+
+.hist-date {
+  flex: 1.4;
+  color: #23262f;
+  font-size: 27rpx;
+}
+
+.hist-val {
+  flex: 1;
+  color: #56607a;
+  font-size: 27rpx;
+  text-align: right;
+}

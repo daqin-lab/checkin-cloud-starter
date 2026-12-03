@@ -1,0 +1,125 @@
+<view class="page">
+  <!-- 打卡人 -->
+  <view class="block">
+    <view class="block-head">
+      <text class="block-title">打卡人</text>
+      <text class="block-hint">必选</text>
+    </view>
+
+    <view class="member-empty" wx:if="{{loadingMembers}}">
+      <view class="spinner-sm"></view>
+      <text class="member-empty-text">正在加载成员…</text>
+    </view>
+
+    <view class="member-empty" wx:elif="{{membersEmpty}}">
+      <text class="member-empty-text">还没有成员</text>
+      <text class="link" bindtap="onGoMembers">去组队添加</text>
+    </view>
+
+    <view class="member-list" wx:else>
+      <view
+        class="member-chip {{memberId === item._id ? 'is-active' : ''}}"
+        wx:for="{{members}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="onMemberTap"
+      >
+        <view class="member-face">{{item.initial}}</view>
+        <text class="member-name">{{item.name}}</text>
+        <text class="member-me" wx:if="{{item.isMe}}">我</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 时间 -->
+  <view class="block">
+    <view class="block-head">
+      <text class="block-title">打卡时间</text>
+    </view>
+
+    <view class="row">
+      <text class="row-label">日期</text>
+      <picker class="row-picker" mode="date" value="{{date}}" end="{{maxDate}}" bindchange="onDateChange">
+        <view class="row-value">
+          <text>{{date}}</text>
+          <text class="row-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 类型 -->
+  <view class="block">
+    <view class="block-head">
+      <text class="block-title">打卡类型</text>
+    </view>
+
+    <view class="type-list">
+      <view
+        class="type-card {{activeType === item.key ? 'is-active' : ''}}"
+        wx:for="{{typeOptions}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onTypeTap"
+      >
+        <text class="type-label">{{item.label}}</text>
+        <text class="type-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <view class="fasting" wx:if="{{activeType === 'fat'}}">
+      <view class="fasting-text">
+        <text class="fasting-title">断食日</text>
+        <text class="fasting-desc">按断食方案执行的一天</text>
+      </view>
+      <switch checked="{{fasting}}" color="#8055f0" bindchange="onFastingChange" />
+    </view>
+
+    <view class="fasting period" wx:if="{{isFemale}}">
+      <view class="fasting-text">
+        <text class="period-title">例假期</text>
+        <text class="period-desc">特殊时期，运动量可适度减量</text>
+      </view>
+      <switch checked="{{period}}" color="#ef5b8a" bindchange="onPeriodChange" />
+    </view>
+  </view>
+
+  <!-- 运动项 -->
+  <view class="block">
+    <view class="block-head">
+      <text class="block-title">运动项目</text>
+      <text class="block-hint">可多选</text>
+    </view>
+
+    <view class="sport-list">
+      <view
+        class="sport-item {{item.active ? 'is-active' : ''}}"
+        wx:for="{{sports}}"
+        wx:key="key"
+        data-index="{{index}}"
+        bindtap="onSportTap"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 说明 -->
+  <view class="block">
+    <view class="block-head">
+      <text class="block-title">说明</text>
+      <text class="block-hint">{{noteLength}}/100</text>
+    </view>
+    <textarea
+      class="note-input"
+      value="{{note}}"
+      placeholder="例如：间歇跳绳1000个"
+      placeholder-class="note-placeholder"
+      maxlength="100"
+      auto-height
+      bindinput="onNoteInput"
+    />
+  </view>
+
+  <view class="save-bar">
+    <view class="btn-primary {{saving ? 'is-disabled' : ''}}" bindtap="onSave">{{saving ? '保存中…' : '保存打卡'}}</view>
+  </view>
+</view>

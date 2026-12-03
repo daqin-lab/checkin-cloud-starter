@@ -1,0 +1,106 @@
+<view class="page">
+  <view class="state-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="state-title">正在加载</text>
+    <text class="state-desc">正在读取成员信息…</text>
+  </view>
+
+  <block wx:else>
+    <view class="block">
+      <view class="field">
+        <text class="field-label">姓名</text>
+        <input
+          class="field-input"
+          value="{{form.name}}"
+          placeholder="例如：小雨"
+          placeholder-class="field-ph"
+          maxlength="10"
+          data-field="name"
+          bindinput="onInput"
+        />
+      </view>
+      <text class="field-error" wx:if="{{errors.name}}">{{errors.name}}</text>
+
+      <view class="divider"></view>
+
+      <view class="field field-gender">
+        <text class="field-label">性别</text>
+        <view class="gender-list">
+          <view
+            class="gender-item {{form.gender === item.key ? 'is-active' : ''}}"
+            wx:for="{{genders}}"
+            wx:key="key"
+            data-key="{{item.key}}"
+            bindtap="onGenderTap"
+          >{{item.label}}</view>
+        </view>
+      </view>
+      <text class="field-error" wx:if="{{errors.gender}}">{{errors.gender}}</text>
+
+      <view class="divider"></view>
+
+      <view class="field">
+        <text class="field-label">出生年月日</text>
+        <picker
+          class="field-picker"
+          mode="date"
+          start="1900-01-01"
+          end="{{maxDate}}"
+          value="{{form.birthday || maxDate}}"
+          bindchange="onBirthdayChange"
+        >
+          <view class="field-value {{form.birthday ? '' : 'is-empty'}}">
+            <text>{{form.birthday ? form.birthday : '请选择'}}</text>
+            <text class="field-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <text class="field-error" wx:if="{{errors.birthday}}">{{errors.birthday}}</text>
+      <view class="age-hint" wx:if="{{ageText}}">
+        <text class="age-hint-label">自动计算年龄</text>
+        <text class="age-hint-value">{{ageText}}</text>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="field">
+        <text class="field-label">身高</text>
+        <input
+          class="field-input is-right"
+          type="digit"
+          value="{{form.height}}"
+          placeholder="cm"
+          placeholder-class="field-ph"
+          data-field="height"
+          bindinput="onInput"
+        />
+        <text class="field-unit">cm</text>
+      </view>
+      <text class="field-error" wx:if="{{errors.height}}">{{errors.height}}</text>
+
+      <view class="divider"></view>
+
+      <view class="field">
+        <text class="field-label">体重</text>
+        <input
+          class="field-input is-right"
+          type="digit"
+          value="{{form.weight}}"
+          placeholder="kg"
+          placeholder-class="field-ph"
+          data-field="weight"
+          bindinput="onInput"
+        />
+        <text class="field-unit">kg</text>
+      </view>
+      <text class="field-error" wx:if="{{errors.weight}}">{{errors.weight}}</text>
+    </view>
+
+    <view class="hint">身高体重用于计算 BMI，可留空稍后补充</view>
+
+    <view class="save-bar">
+      <view class="btn-primary {{saving ? 'is-disabled' : ''}}" bindtap="onSave">{{saving ? '保存中…' : '保存成员'}}</view>
+      <view class="delete" wx:if="{{isEdit}}" bindtap="onDelete">删除该成员</view>
+    </view>
+  </block>
+</view>

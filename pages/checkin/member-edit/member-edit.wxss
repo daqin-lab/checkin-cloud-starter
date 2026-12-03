@@ -1,0 +1,151 @@
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 24rpx 24rpx 320rpx;
+}
+
+.block {
+  padding: 8rpx 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 6rpx 20rpx rgba(23, 26, 34, 0.05);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  min-height: 104rpx;
+}
+
+.field-label {
+  width: 168rpx;
+  flex-shrink: 0;
+  color: #56607a;
+  font-size: 28rpx;
+}
+
+.field-input {
+  height: 104rpx;
+  flex: 1;
+  font-size: 30rpx;
+}
+
+.field-input.is-right {
+  text-align: right;
+}
+
+.field-ph {
+  color: #b3b9c7;
+  font-size: 28rpx;
+}
+
+.field-unit {
+  margin-left: 10rpx;
+  color: #9aa1b1;
+  font-size: 26rpx;
+}
+
+.field-picker {
+  flex: 1;
+}
+
+/* 性别选择 */
+.gender-list {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.gender-item {
+  margin-left: 16rpx;
+  padding: 10rpx 40rpx;
+  border-radius: 100rpx;
+  border: 2rpx solid #e8ecf4;
+  background: #f7f9fc;
+  color: #56607a;
+  font-size: 27rpx;
+}
+
+.gender-item.is-active {
+  border-color: #2f6bff;
+  background: #eef3ff;
+  color: #2f6bff;
+  font-weight: 600;
+}
+
+.field-value {
+  display: flex;
+  align-items: center;
+  color: #171a22;
+  font-size: 30rpx;
+  justify-content: flex-end;
+}
+
+.field-value.is-empty {
+  color: #b3b9c7;
+}
+
+.field-arrow {
+  margin-left: 12rpx;
+  color: #c3c9d6;
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.field-error {
+  display: block;
+  padding-bottom: 16rpx;
+  color: #e5493a;
+  font-size: 24rpx;
+  text-align: right;
+}
+
+.divider {
+  height: 2rpx;
+  background: #f1f3f8;
+}
+
+.age-hint {
+  display: flex;
+  align-items: center;
+  margin: 0 0 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 14rpx;
+  background: #f2f6ff;
+  justify-content: space-between;
+}
+
+.age-hint-label {
+  color: #6b7a99;
+  font-size: 25rpx;
+}
+
+.age-hint-value {
+  color: #2f6bff;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.hint {
+  margin-top: 20rpx;
+  color: #a8aebc;
+  font-size: 23rpx;
+  text-align: center;
+}
+
+.save-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 20rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: rgba(244, 246, 250, 0.96);
+  box-shadow: 0 -8rpx 24rpx rgba(23, 26, 34, 0.06);
+}
+
+.delete {
+  margin-top: 20rpx;
+  color: #e5493a;
+  font-size: 26rpx;
+  text-align: center;
+}

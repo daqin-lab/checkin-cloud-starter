@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/checkin/calendar/calendar",
+    "pages/checkin/goals/goals",
+    "pages/checkin/record/record",
+    "pages/checkin/members/members",
+    "pages/checkin/member-edit/member-edit",
+    "pages/checkin/goal-edit/goal-edit",
+    "pages/checkin/growth/growth"
+  ],
+  "window": {
+    "navigationBarTitleText": "追高减脂打卡",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f6fa",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9aa1b1",
+    "selectedColor": "#2f6bff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/checkin/calendar/calendar",
+        "iconPath": "images/icon_dk.png",
+        "selectedIconPath": "images/icon_dk.png",
+        "text": "打卡"
+      },
+      {
+        "pagePath": "pages/checkin/goals/goals",
+        "iconPath": "images/icon_mb.png",
+        "selectedIconPath": "images/icon_mb.png",
+        "text": "目标"
+      },
+      {
+        "pagePath": "pages/checkin/members/members",
+        "iconPath": "images/icon_zd.png",
+        "selectedIconPath": "images/icon_zd.png",
+        "text": "组队"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

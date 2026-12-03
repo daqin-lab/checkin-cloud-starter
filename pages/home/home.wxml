@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">追高减脂打卡</view>
+    <view class="hero-sub">日历打卡 · 目标管理 · 成长曲线 · 组队共享</view>
+  </view>
+
+  <view class="grid">
+    <view class="tool entry" bindtap="onEnter">
+      <view class="tool-name">追高 · 减脂打卡</view>
+      <view class="tool-desc">记录每一次坚持，看见成长曲线</view>
+      <view class="tool-tag is-ready">立即进入</view>
+    </view>
+  </view>
+
+  <view class="footer">© {{year}} · 微信云开发全栈实战示例</view>
+</view>

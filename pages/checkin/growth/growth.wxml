@@ -1,0 +1,120 @@
+<view class="page">
+  <view class="state-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="state-title">正在加载</text>
+    <text class="state-desc">正在读取测量记录…</text>
+  </view>
+
+  <view class="state-card" wx:elif="{{error}}">
+    <text class="state-icon">!</text>
+    <text class="state-title">加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn-primary state-btn" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:elif="{{members.length === 0}}">
+    <view class="state-card">
+      <text class="state-icon">＋</text>
+      <text class="state-title">还没有队员</text>
+      <text class="state-desc">先在「组队」里添加成员，再记录身高体重</text>
+      <view class="btn-primary state-btn" bindtap="onGoMembers">去组队添加</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- 成员切换 -->
+    <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view
+        class="chip {{memberId === item._id ? 'is-active' : ''}}"
+        wx:for="{{members}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="onMemberTap"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <!-- 最新数据摘要 -->
+    <view class="card summary">
+      <view class="summary-head">
+        <view class="summary-name-row">
+          <text class="summary-name">{{name}}</text>
+          <text class="summary-loss {{lossGain ? 'is-gain' : ''}}" wx:if="{{lossLabel}}">{{lossLabel}}</text>
+        </view>
+        <text class="summary-date" wx:if="{{latestDate}}">{{latestDate}} 测量</text>
+      </view>
+      <view class="summary-body" wx:if="{{count > 0}}">
+        <view class="summary-item">
+          <text class="summary-num">{{latestHeight === null ? '—' : latestHeight}}<text class="summary-unit">cm</text></text>
+          <text class="summary-label">身高{{deltaHeight ? '（累计 ' + deltaHeight + '）' : ''}}</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-num">{{latestWeight === null ? '—' : latestWeight}}<text class="summary-unit">kg</text></text>
+          <text class="summary-label">体重（{{weightWeekLabel}}）</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-num">{{bmi === null ? '—' : bmi}}</text>
+          <text class="summary-label">BMI {{bmiLabel}}</text>
+        </view>
+      </view>
+      <view class="summary-empty" wx:else>
+        <text>还没有 {{name}} 的测量记录，先在下方录入一条吧</text>
+      </view>
+    </view>
+
+    <!-- 曲线图：没有对应数据时不显示对应曲线 -->
+    <view class="card chart-card" wx:if="{{count > 0 && (hasHeight || hasWeight)}}">
+      <view class="chart-block" wx:if="{{hasHeight}}">
+        <view class="chart-title"><text class="dot dot-height"></text>身高曲线（cm）</view>
+        <canvas type="2d" id="chartHeight" class="chart"></canvas>
+      </view>
+      <view class="divider" wx:if="{{hasHeight && hasWeight}}"></view>
+      <view class="chart-block" wx:if="{{hasWeight}}">
+        <view class="chart-title"><text class="dot dot-weight"></text>体重曲线（kg · 按周）</view>
+        <canvas type="2d" id="chartWeight" class="chart"></canvas>
+      </view>
+    </view>
+
+    <!-- 录入 -->
+    <view class="card form">
+      <view class="form-title">＋ 录入测量</view>
+      <view class="form-row">
+        <text class="form-label">日期</text>
+        <picker class="form-picker" mode="date" value="{{formDate}}" end="{{maxDate}}" bindchange="onDateChange">
+          <view class="form-value">
+            <text>{{formDate}}</text>
+            <text class="form-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+      <view class="form-row">
+        <text class="form-label">身高 cm</text>
+        <input class="form-input" type="digit" value="{{formHeight}}" placeholder="如 152.5" bindinput="onHeightInput" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">体重 kg</text>
+        <input class="form-input" type="digit" value="{{formWeight}}" placeholder="如 42.3" bindinput="onWeightInput" />
+      </view>
+      <view class="btn-primary form-btn" bindtap="onSave">保存记录</view>
+      <text class="form-hint">首次（周一）为起始体重，之后每周五记录一次；同周多次以最后一次为准</text>
+    </view>
+
+    <!-- 历史记录 -->
+    <view class="card" wx:if="{{history.length > 0}}">
+      <view class="hist-head">
+        <text class="hist-title">历史记录</text>
+        <text class="hist-count">{{count}} 条 · 点击可删除</text>
+      </view>
+      <view
+        class="hist-item"
+        wx:for="{{history}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="onRecordTap"
+      >
+        <text class="hist-date">{{item.dateLabel}}</text>
+        <text class="hist-val">{{item.height === null ? '—' : item.height + ' cm'}}</text>
+        <text class="hist-val">{{item.weight === null ? '—' : item.weight + ' kg'}}</text>
+      </view>
+    </view>
+  </block>
+</view>

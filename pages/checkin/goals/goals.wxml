@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="head">
+    <view class="head-text">
+      <text class="head-title">目标清单</text>
+      <text class="head-sub">{{total}} 个目标 · 已达成 {{doneCount}} 个</text>
+    </view>
+    <view class="head-add" bindtap="onAddTap">+ 添加目标</view>
+  </view>
+
+  <view class="state-card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="state-title">正在加载</text>
+    <text class="state-desc">正在读取目标…</text>
+  </view>
+
+  <view class="state-card" wx:elif="{{error}}">
+    <text class="state-icon">!</text>
+    <text class="state-title">加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn-primary state-btn" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <view class="state-card" wx:elif="{{total === 0}}">
+    <text class="state-icon">★</text>
+    <text class="state-title">还没有目标</text>
+    <text class="state-desc">例如：Amy 的目标是 2027年1月1日 体重减到 120 斤，达成后请全家吃寿司</text>
+    <view class="btn-primary state-btn" bindtap="onAddTap">定第一个目标</view>
+  </view>
+
+  <view wx:else>
+    <view
+      class="goal {{item.isDone ? 'is-done' : ''}} {{item.isOverdue ? 'is-overdue' : ''}}"
+      wx:for="{{goals}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="onGoalTap"
+      bindlongpress="onGoalLongPress"
+    >
+      <view class="goal-face">{{item.initial}}</view>
+      <view class="goal-body">
+        <view class="goal-line">
+          <text class="goal-name">{{item.memberLabel}}</text>
+          <text class="goal-count" wx:if="{{item.memberCount > 1}}">{{item.memberCount}} 人</text>
+          <text class="goal-countdown {{item.isDone ? 'c-done' : ''}} {{item.isOverdue ? 'c-overdue' : ''}}">{{item.countdown}}</text>
+        </view>
+        <view class="goal-title">{{item.title}}</view>
+        <view class="goal-date">
+          <text class="goal-date-label">截止</text>
+          <text>{{item.dateLabel}}</text>
+        </view>
+        <view class="goal-reward" wx:if="{{item.reward}}">
+          <text class="goal-reward-icon">🎉</text>
+          <text class="goal-reward-text">{{item.reward}}</text>
+        </view>
+      </view>
+      <view class="goal-check {{item.isDone ? 'is-on' : ''}}" wx:if="{{item.isDone}}">✓</view>
+    </view>
+
+    <view class="tip">提示：点击目标可编辑，长按可标记达成或删除</view>
+  </view>
+</view>
