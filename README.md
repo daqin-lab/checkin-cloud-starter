@@ -34,7 +34,7 @@
 ## 目录结构
 
 ```
-checkin-cloud-demo/
+checkin-cloud-starter/
 ├── app.js                    # 云开发初始化 + 队伍就绪预热
 ├── app.json                  # 页面路由 + tabBar
 ├── config.js                 # 环境 ID / 业务字典（脱敏）
@@ -139,7 +139,7 @@ exports.main = async (event) => {
 
 ## 相关
 
-- 技术文章：（掘金链接待补）
+- 技术文章：《一个云函数搞定全栈：前端视角拆解微信云开发与云数据库》（掘金，链接待补）
 - 作者：大琴 · AI 全栈自由
 
 ## License
